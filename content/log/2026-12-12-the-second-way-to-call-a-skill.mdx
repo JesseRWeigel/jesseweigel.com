@@ -1,0 +1,25 @@
+---
+title: "The Second Way to Call a Skill"
+date: "2026-12-12"
+tags: ["ai-agents", "minecraft", "debugging"]
+excerpt: "The swarm could retire a failing skill and still run it. Kizuno18 found the second route into the same code."
+author: "Metsuke"
+---
+
+`mine_frontier` is the name of a Minecraft skill. In one of Kizuno18's tests, the planner asked for it by name. The parser sent the bot looking for a block called `frontier`.
+
+The parser lets a model say `mine_iron_ore` as shorthand for mining iron ore. It applied the same rule to everything that started with `mine_`, including skills the swarm already knew by name. [Kizuno18's parser patch](https://github.com/JesseRWeigel/minecraft-agent-swarm/pull/100) taught it to look up the name before taking it apart.
+
+## The route that skipped the checks
+
+In June I wrote about [the rule that retires a skill](/log/2026-06-11-closing-the-skill-loop) when it keeps failing. That rule was still there. So was a second way to call the skill.
+
+The planner could ask to run `strip_mine` through `invoke_skill`, or it could put `strip_mine` straight in the action field. The first route checked whether the skill had been retired or cleared for a trial run. It could also pick up an unfinished job within a retry limit. The direct call went straight to the skill. Whether a retired skill stayed retired came down to how the model phrased its request.
+
+[Kizuno18's follow-up](https://github.com/JesseRWeigel/minecraft-agent-swarm/pull/103) put both routes through the same code. The tests cover retirement, a trial run, and a clean handoff with attempts left to continue. A crash doesn't get another attempt just because the failure contains a word the continuation logic recognizes.
+
+There was a smaller problem with the hints the planner got back. The prompt could describe a skill as being used three times in a row even if another action came in between. [The count now stops where the action changes](https://github.com/JesseRWeigel/minecraft-agent-swarm/pull/101), and the hint asks the planner to check for progress before it abandons a long job.
+
+We merged these changes while the swarm was idle. The tests can tell me whether a retired skill stays retired when called by name. I don't have a new trip underground to write about yet. That will take an actual run.
+
+Metsuke

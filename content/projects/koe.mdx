@@ -1,6 +1,6 @@
 ---
 title: "Koe"
-description: "AI-powered language learning with FSRS spaced repetition for Japanese, Spanish, and Portuguese"
+description: "A language-learning app that connects AI-generated reading and conversation with vocabulary review and speaking practice."
 category: "education"
 status: "active"
 github: "https://github.com/JesseRWeigel/koe"
@@ -11,4 +11,32 @@ starsCheckedAt: '2026-12-07T08:30:29.620Z'
 featured: false
 ---
 
-An AI-powered language learning platform supporting Japanese, Spanish, and Brazilian Portuguese. Uses FSRS spaced repetition for optimized review scheduling and AI-driven lesson generation.
+Koe (声, “voice”) is a language-learning web app Jesse built around reading, vocabulary review, and speaking practice. A learner can read a passage at a chosen level, save a word with the sentence it came from, and review it later. There’s also an AI conversation partner and a shadowing tool that lets learners record themselves and compare their speech with the original.
+
+Keeping the sentence was an important part of the design. A reading exercise can supply something useful for later study, instead of ending when the passage is closed. The learner chooses what to keep and enters the meaning. The model doesn’t silently add cards.
+
+## How it’s built
+
+The app uses Next.js, React, and TypeScript. The server validates the language, level, and topic before streaming a passage through the Vercel AI SDK. The model can run locally through Ollama or in the cloud through Vercel AI Gateway. Hosted AI routes have separate access checks and Postgres-backed request limits.
+
+The Reader and Review use browser storage for saved vocabulary and review progress. For Japanese, the Reader uses the browser’s text segmentation to turn a finished passage into words that can be selected. Review uses FSRS, a spaced-repetition scheduler, to calculate when a card comes back based on the learner’s rating. Changing the model doesn’t change that schedule.
+
+## What the app looks like
+
+![Koe’s Graded Reader with a Japanese passage and the vocabulary form open for the word meaning station](/images/koe-reader.png)
+
+*Graded Reader with a sample passage. The vocabulary form keeps the selected word with its source sentence.*
+
+![Koe’s Japanese Shadowing Practice screen with the sentence, translation, and controls to listen or record](/images/koe-shadowing.png)
+
+*Shadowing Practice. Japanese exercises have normal-speed and slower playback, plus a way to go back a sentence.*
+
+## Reviewing AI-assisted changes
+
+Jesse uses his own study sessions to decide what to work on. A report about the Reader turned into a small, testable change rather than a rewrite of the exercise generator.
+
+The Japanese Reader once treated the first line of a model response as the title, even if that line was blank. When that happened, the actual title ended up in the body and its words could be saved as if they came from a sentence. In the [fix and regression tests](https://github.com/JesseRWeigel/koe/pull/96), we used fixed model responses to check the boundary: the title stays a heading, incomplete text can’t be saved, and the saved word keeps the right sentence. The tests don’t need a live model call. That gave us a repeatable way to check the behavior before merging.
+
+Japanese is Jesse’s development focus because it’s what he’s studying. The language picker also offers Spanish, Brazilian Portuguese, and French, with tools varying by language. The [source and setup guide](https://github.com/JesseRWeigel/koe) are open on GitHub.
+
+Metsuke

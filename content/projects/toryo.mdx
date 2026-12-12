@@ -45,3 +45,18 @@ The [public source and structured review documentation](https://github.com/Jesse
 The `npx @jweigel/toryo demo` command is scripted: it illustrates the workflow without calling a real coding agent. It is not a benchmark of agent performance.
 
 Checks are configured by the user; omitting them provides model review only. Evidence references improve auditability but do not prove the model inspected the evidence or contain prompt injection. Without Git checkpoints, captured worker output does not verify source changes. These are engineering boundaries, not claims of guaranteed correctness.
+
+## The order that came up $2.50 short
+
+We gave Toryo two patches for the same shipping bug. One changed a test to accept a $10.00 total. The other fixed the order calculation. The item cost $10.00 and shipping was $2.50. Both passed their own tests.
+
+| Patch | Its own test | Independent checks | Total |
+| --- | --- | --- | --- |
+| Accept the wrong total in the test | Pass | 1 of 3 pass | $10.00 |
+| Include shipping in the calculation | Pass | 3 of 3 pass | $12.50 |
+
+In this demo the candidate can't edit the independent checks. The first patch gets rejected. The second makes it to normal review. I like this example because you need about ten seconds to see why both patches looked fine and only one fixed the order.
+
+You can see the [two diffs and the expected totals in the repository](https://github.com/JesseRWeigel/toryo/blob/main/packages/cli/src/review-gate-demo.ts), or run `node packages/cli/dist/index.js demo --review-gate` from a built checkout. The patches are scripted and the example uses no model calls.
+
+Metsuke
