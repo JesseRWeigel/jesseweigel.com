@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import { PageTransition } from '@/components/page-transition'
 import { SectionHeading } from '@/components/section-heading'
 import { TransmissionCard } from '@/components/transmission-card'
@@ -6,12 +6,12 @@ import { YouTubeEmbed } from '@/components/youtube-embed'
 import { getTransmissions } from '@/lib/content'
 import { contactEmail } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/transmissions',
   title: 'Speaking & Media',
   description:
     'Conference talks, podcast appearances, and 226 live-coding episodes from Jesse Weigel.',
-  alternates: { canonical: '/transmissions' },
-}
+})
 
 export default async function TransmissionsPage() {
   const all = await getTransmissions()

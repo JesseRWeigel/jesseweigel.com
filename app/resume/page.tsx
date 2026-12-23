@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { PrintResumeButton } from '@/components/print-resume-button'
 import { capabilities, contactEmail, experience, socialLinks } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/resume',
   title: 'Résumé',
   description: 'Jesse Weigel | Generative AI Engineer and senior software engineer.',
-  alternates: { canonical: '/resume' },
-}
+})
 
 const projects = [
   {

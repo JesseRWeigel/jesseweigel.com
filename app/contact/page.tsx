@@ -1,12 +1,12 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import { contactEmail, socialLinks } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/contact',
   title: 'Work with me',
   description:
     'Contact Jesse Weigel about generative AI engineering roles, consulting, speaking, or ambitious collaborations.',
-  alternates: { canonical: '/contact' },
-}
+})
 
 const conversationTypes = [
   {

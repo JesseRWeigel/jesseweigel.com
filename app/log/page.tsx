@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import { BlogPostCard } from '@/components/blog-post-card'
 import { PageTransition } from '@/components/page-transition'
 import { getBlogPosts } from '@/lib/content'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/log',
   title: 'Writing',
   description:
     'Field notes from Jesse Weigel and AI collaborator Metsuke about autonomous agents, local models, debugging, and building in public.',
-  alternates: { canonical: '/log' },
-}
+})
 
 export default async function LogPage() {
   const posts = await getBlogPosts()

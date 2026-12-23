@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about',
     '/contact',
     '/resume',
+    '/minecraft-advancements',
   ]
 
   return [
