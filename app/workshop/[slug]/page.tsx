@@ -1,5 +1,6 @@
 import { GitHubStars } from '@/components/github-stars'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -25,18 +26,15 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug)
   if (!project) return {}
 
-  return {
+  return pageMetadata({
+    path: `/workshop/${slug}`,
     title: project.title,
     description: project.description,
-    alternates: { canonical: `/workshop/${slug}` },
-    openGraph: {
-      type: 'article',
-      url: `${SITE_URL}/workshop/${slug}`,
-      title: `${project.title} | Jesse Weigel`,
-      description: project.description,
-      images: project.cover ? [{ url: project.cover, alt: `${project.title} interface` }] : undefined,
-    },
-  }
+    image: project.cover
+      ? { url: project.cover, alt: `${project.title} interface` }
+      : { url: `/workshop/${slug}/opengraph-image`, alt: project.title },
+    article: {},
+  })
 }
 
 const statusLabels: Record<string, string> = {

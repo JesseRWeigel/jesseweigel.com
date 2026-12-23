@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { FeaturedProjectCard } from '@/components/featured-project-card'
 import { PageTransition } from '@/components/page-transition'
@@ -6,12 +6,12 @@ import { getProjects } from '@/lib/content'
 import { flagshipSlugs } from '@/lib/site'
 import { WorkshopClient } from './workshop-client'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/workshop',
   title: 'Work',
   description:
     'Selected autonomous systems, AI infrastructure, research copilots, games, and open-source experiments by Jesse Weigel.',
-  alternates: { canonical: '/workshop' },
-}
+})
 
 export default async function WorkshopPage() {
   const projects = await getProjects()

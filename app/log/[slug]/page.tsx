@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MdxContent } from '@/components/mdx-content'
@@ -29,20 +30,16 @@ export async function generateMetadata({
   const post = await getBlogPostBySlug(slug)
   if (!post) return { title: 'Not Found' }
 
-  return {
+  return pageMetadata({
+    path: `/log/${post.slug}`,
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/log/${post.slug}` },
-    openGraph: {
-      type: 'article',
-      url: `/log/${post.slug}`,
-      title: post.title,
-      description: post.excerpt,
+    article: {
       publishedTime: post.date,
       authors: [post.author || 'Jesse Weigel'],
       tags: post.tags,
     },
-  }
+  })
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import { PageTransition } from '@/components/page-transition'
 import { getArchiveEntries } from '@/lib/content'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/archive',
   title: 'Research Archive',
   description:
     'Autonomous research runs, mathematical proofs, technical analyses, and source artifacts from Jesse Weigel.',
-  alternates: { canonical: '/archive' },
-}
+})
 
 const categoryLabels = {
   paper: 'Research paper',

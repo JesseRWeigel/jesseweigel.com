@@ -1,12 +1,14 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { PageTransition } from '@/components/page-transition'
 import report from '@/content/data/minecraft-advancements.json'
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/minecraft-advancements',
   title: 'Swarm Advancement Ledger',
   description:
     'Every Minecraft advancement the agent swarm has earned, read straight from the server files.',
-}
+})
 
 const CATEGORY_ORDER = ['story', 'nether', 'end', 'adventure', 'husbandry'] as const
 const CATEGORY_LABELS: Record<string, string> = {

@@ -1,16 +1,16 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SectionHeading } from '@/components/section-heading'
 import { TrackedLink } from '@/components/tracked-link'
 import { capabilities, experience, socialLinks } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/about',
   title: 'About',
   description:
     'Jesse Weigel is a generative AI engineer, self-taught software developer, conference speaker, community builder, and father of four.',
-  alternates: { canonical: '/about' },
-}
+})
 
 export default function AboutPage() {
   return (
