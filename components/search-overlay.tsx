@@ -74,7 +74,7 @@ export function SearchOverlay({
       const result = results[selectedIndex]
       setOpen(false)
       if (result.href.startsWith('http')) {
-        window.open(result.href, '_blank')
+        window.open(result.href, '_blank', 'noopener,noreferrer')
       } else {
         router.push(result.href)
       }
@@ -133,7 +133,7 @@ export function SearchOverlay({
                   onClick={() => {
                     setOpen(false)
                     if (result.href.startsWith('http')) {
-                      window.open(result.href, '_blank')
+                      window.open(result.href, '_blank', 'noopener,noreferrer')
                     } else {
                       router.push(result.href)
                     }
